@@ -1,0 +1,21 @@
+{
+  "name": "arbol-binario-juego",
+  "version": "1.0.0",
+  "description": "Juego interactivo de Árboles Binarios con visualización animada",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["arbol-binario", "bst", "heap", "estructura-datos", "typescript"],
+  "author": "Alan & Uziel",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8"
+  },
+  "dependencies": {
+    "gsap": "^3.12.4"
+  }
+}

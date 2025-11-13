@@ -1,0 +1,218 @@
+/**
+ * Estilos Neumórficos
+ * Efecto de elementos que "salen" o "se hunden" en la superficie
+ */
+
+/* Panel Neumórfico Base */
+.neomorph-panel {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 
+    12px 12px 24px var(--shadow-dark),
+    -12px -12px 24px var(--shadow-light);
+  transition: all 0.3s ease;
+}
+
+.neomorph-panel:hover {
+  box-shadow: 
+    16px 16px 32px var(--shadow-dark),
+    -16px -16px 32px var(--shadow-light);
+}
+
+/* Input Neumórfico */
+.neomorph-input {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: 1rem;
+  font-family: var(--font-secondary);
+  color: var(--color-text);
+  background: var(--bg-primary);
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: 
+    inset 6px 6px 12px var(--shadow-dark),
+    inset -6px -6px 12px var(--shadow-light);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.neomorph-input:focus {
+  box-shadow: 
+    inset 8px 8px 16px var(--shadow-dark),
+    inset -8px -8px 16px var(--shadow-light);
+}
+
+.neomorph-input::placeholder {
+  color: var(--color-text-light);
+  opacity: 0.6;
+}
+
+/* Botones Neumórficos */
+.neomorph-btn {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background: var(--bg-primary);
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: 
+    8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.neomorph-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    10px 10px 20px var(--shadow-dark),
+    -10px -10px 20px var(--shadow-light);
+}
+
+.neomorph-btn:active {
+  transform: translateY(0);
+  box-shadow: 
+    inset 6px 6px 12px var(--shadow-dark),
+    inset -6px -6px 12px var(--shadow-light);
+}
+
+/* Efecto Ripple en Botones */
+.neomorph-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.neomorph-btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Variantes de Botones */
+.btn-primary {
+  background: linear-gradient(145deg, #4caf50, #45a049);
+  color: white;
+  box-shadow: 
+    8px 8px 16px rgba(76, 175, 80, 0.3),
+    -8px -8px 16px rgba(255, 255, 255, 0.8);
+}
+
+.btn-primary:hover {
+  box-shadow: 
+    10px 10px 20px rgba(76, 175, 80, 0.4),
+    -10px -10px 20px rgba(255, 255, 255, 0.9);
+}
+
+.btn-primary:active {
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.2),
+    inset -6px -6px 12px rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary {
+  background: linear-gradient(145deg, #81c784, #66bb6a);
+  color: white;
+  box-shadow: 
+    8px 8px 16px rgba(129, 199, 132, 0.3),
+    -8px -8px 16px rgba(255, 255, 255, 0.8);
+}
+
+.btn-secondary:hover {
+  box-shadow: 
+    10px 10px 20px rgba(129, 199, 132, 0.4),
+    -10px -10px 20px rgba(255, 255, 255, 0.9);
+}
+
+.btn-secondary:active {
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.2),
+    inset -6px -6px 12px rgba(255, 255, 255, 0.1);
+}
+
+.btn-danger {
+  background: linear-gradient(145deg, #ef5350, #e53935);
+  color: white;
+  box-shadow: 
+    8px 8px 16px rgba(239, 83, 80, 0.3),
+    -8px -8px 16px rgba(255, 255, 255, 0.8);
+}
+
+.btn-danger:hover {
+  box-shadow: 
+    10px 10px 20px rgba(239, 83, 80, 0.4),
+    -10px -10px 20px rgba(255, 255, 255, 0.9);
+}
+
+.btn-danger:active {
+  box-shadow: 
+    inset 6px 6px 12px rgba(0, 0, 0, 0.2),
+    inset -6px -6px 12px rgba(255, 255, 255, 0.1);
+}
+
+/* Panel Hundido (Inset) */
+.neomorph-inset {
+  background: var(--bg-secondary);
+  box-shadow: 
+    inset 8px 8px 16px var(--shadow-dark),
+    inset -8px -8px 16px var(--shadow-light);
+}
+
+/* Botón Deshabilitado */
+.neomorph-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.neomorph-btn:disabled:hover {
+  transform: none;
+  box-shadow: 
+    8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
+}
+
+/* Efecto de Carga */
+.neomorph-btn.loading {
+  pointer-events: none;
+  position: relative;
+}
+
+.neomorph-btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  left: 50%;
+  margin-left: -8px;
+  margin-top: -8px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Glassmorphism (Efecto Cristal) - Complementario */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}

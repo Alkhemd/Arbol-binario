@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 Árbol Binario - Juego Interactivo</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="./frontend/styles/main.css">
+  <link rel="stylesheet" href="./frontend/styles/neumorphism.css">
+  <link rel="stylesheet" href="./frontend/styles/animations.css">
+</head>
+<body>
+  <!-- Partículas de fondo -->
+  <div id="particles-background"></div>
+
+  <!-- Contenedor Principal -->
+  <div class="container">
+    
+    <!-- Header -->
+    <header class="header">
+      <h1 class="title">🌳 Árbol Binario Interactivo</h1>
+      <p class="subtitle">Visualiza y aprende sobre estructuras de datos</p>
+    </header>
+
+    <!-- Selector de Tipo de Árbol -->
+    <section class="tree-selector neomorph-panel">
+      <h2 class="section-title">Tipo de Árbol</h2>
+      <div class="radio-group">
+        <label class="radio-label">
+          <input type="radio" name="treeType" value="bst" checked>
+          <span class="radio-custom"></span>
+          <span class="radio-text">
+            <strong>BST</strong> - Árbol de Búsqueda Binaria
+          </span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="treeType" value="heap">
+          <span class="radio-custom"></span>
+          <span class="radio-text">
+            <strong>Max-Heap</strong> - Montículo Máximo
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Panel de Visualización del Árbol -->
+    <section class="visualization-panel neomorph-panel">
+      <div class="canvas-container">
+        <canvas id="treeCanvas"></canvas>
+      </div>
+      
+      <!-- Información del Árbol -->
+      <div class="tree-info">
+        <div class="info-item">
+          <span class="info-label">Nodos:</span>
+          <span class="info-value" id="nodeCount">0</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Altura:</span>
+          <span class="info-value" id="treeHeight">0</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Tipo:</span>
+          <span class="info-value" id="treeType">BST</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controles -->
+    <section class="controls-panel neomorph-panel">
+      <h2 class="section-title">Controles</h2>
+      
+      <div class="input-group">
+        <input 
+          type="number" 
+          id="valueInput" 
+          class="neomorph-input" 
+          placeholder="Ingresa un número"
+          min="1"
+          max="999"
+        >
+        <button id="insertBtn" class="neomorph-btn btn-primary">
+          ➕ Insertar
+        </button>
+      </div>
+
+      <div class="action-buttons">
+        <button id="randomBtn" class="neomorph-btn btn-secondary">
+          🎲 Aleatorio
+        </button>
+        <button id="clearBtn" class="neomorph-btn btn-danger">
+          🗑️ Limpiar
+        </button>
+      </div>
+    </section>
+
+    <!-- Panel de Recorridos -->
+    <section class="traversal-panel neomorph-panel">
+      <h2 class="section-title">🔍 Recorridos del Árbol</h2>
+      
+      <div class="traversal-buttons">
+        <button id="amplitudBtn" class="neomorph-btn btn-traversal">
+          <span class="btn-icon">📊</span>
+          <span class="btn-text">Amplitud</span>
+        </button>
+        <button id="preordenBtn" class="neomorph-btn btn-traversal">
+          <span class="btn-icon">🌿</span>
+          <span class="btn-text">Preorden</span>
+        </button>
+        <button id="inordenBtn" class="neomorph-btn btn-traversal">
+          <span class="btn-icon">🎯</span>
+          <span class="btn-text">Inorden</span>
+        </button>
+        <button id="postordenBtn" class="neomorph-btn btn-traversal">
+          <span class="btn-icon">🍃</span>
+          <span class="btn-text">Postorden</span>
+        </button>
+      </div>
+
+      <!-- Resultado del Recorrido -->
+      <div class="traversal-result neomorph-inset" id="traversalResult">
+        <p class="result-label">Resultado:</p>
+        <p class="result-value" id="resultValue">Selecciona un recorrido</p>
+      </div>
+    </section>
+
+    <!-- Información Educativa -->
+    <section class="info-panel neomorph-panel">
+      <h2 class="section-title">ℹ️ Información</h2>
+      <div class="info-content" id="infoContent">
+        <p><strong>BST (Árbol de Búsqueda Binaria):</strong></p>
+        <p>• Izquierda &lt; Raíz &lt; Derecha</p>
+        <p>• Búsquedas eficientes O(log n)</p>
+        <p>• Inorden da valores ordenados</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Desarrollado por <strong>Alan & Uziel</strong> | Estructura de Datos 2025</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
